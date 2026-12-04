@@ -9,6 +9,17 @@ jobs:
     steps:
       - name: Setup JS (auto-detect Vite+)
         uses: zotero-plugin-dev/workflows/setup-js@main
+        # Checkout is depth 1 and without submodules by default. Use
+        # `fetch-depth` (passed to actions/checkout; 0 = all history) and
+        # `submodules` (true/false/recursive) to change that, or simply set
+        # `fetch-all: "true"` to fetch everything and load all submodules.
+        # with:
+        #   fetch-all: "true"
+        # or
+        # with:
+        #   fetch-depth: "0"
+        #   submodules: "recursive"
+        #
         # By default, the Vite+ setup (voidzero-dev/setup-vp) is used when
         # `vite-plus` is found in the devDependencies of package.json. Set
         # `vp: 'true'` or `vp: 'false'` to force a specific setup.
