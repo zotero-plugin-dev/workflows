@@ -12,7 +12,15 @@ inputs:
     default: ""
 
   fetch-all:
-    description: Whether to fetch all commits and submodules.
+    description: Whether to fetch the full history and load submodules. When true, overrides `fetch-depth` (fetches everything) and `submodules` (loads them recursively).
+    default: "false"
+
+  fetch-depth:
+    description: Number of commits to fetch, passed to `fetch-depth` of actions/checkout. `0` fetches all history for all branches and tags.
+    default: "1"
+
+  submodules:
+    description: Whether to checkout submodules, passed to `submodules` of actions/checkout. Accepts `true`/`false`/`recursive`.
     default: "false"
 
   # --- shared by setup-node and Vite+ ---
@@ -54,8 +62,8 @@ runs:
       with:
         persist-credentials: ${{ inputs.persist-credentials }}
         ref: ${{ inputs.ref }}
-        fetch-depth: "${{ inputs.fetch-all == 'true' && '0' || '1' }}"
-        submodules: "${{ inputs.fetch-all == 'true' && 'recursive' || false }}"
+        fetch-depth: "${{ inputs.fetch-all == 'true' && '0' || inputs.fetch-depth }}"
+        submodules: "${{ inputs.fetch-all == 'true' && 'recursive' || inputs.submodules }}"
 
     # --- Detect toolchain and package manager ---
     - name: Detect Vite+ usage
